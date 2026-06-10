@@ -728,30 +728,46 @@ function App() {
   }
 
   return (
-    <div className="min-h-full">
-      <header className="border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 relative">
-          <button
-            onClick={resetAll}
-            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-court transition flex items-center gap-1.5"
-          >
-            <RotateCcw size={14} />
-            <span className="hidden sm:inline">Sıfırla</span>
-          </button>
-          <div className="flex flex-col items-center justify-center gap-1.5">
-            <div className="flex items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Basketball Time <span className="text-court">Draft</span>
-              </h1>
-            </div>
-            <div className="text-xs text-zinc-500 uppercase tracking-[0.2em]">
-              Draftın Kralı Burada
+    <div className="min-h-full relative">
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden"
+      >
+        <img
+          src="/logo.png"
+          alt=""
+          className="w-[90vmin] max-w-[900px] opacity-[0.04] select-none"
+          draggable="false"
+        />
+      </div>
+
+      <div className="relative z-10">
+        <header className="border-b border-line backdrop-blur-sm bg-black/40">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 relative">
+            <button
+              onClick={resetAll}
+              className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-court transition flex items-center gap-1.5"
+            >
+              <RotateCcw size={14} />
+              <span className="hidden sm:inline">Sıfırla</span>
+            </button>
+            <div className="flex flex-col items-center justify-center gap-2">
+              <div className="flex items-center gap-3 sm:gap-4">
+                <img
+                  src="/logo.png"
+                  alt="Basketball Time"
+                  className="h-28 sm:h-32 w-auto drop-shadow-[0_0_18px_rgba(255,122,24,0.35)]"
+                  draggable="false"
+                />
+              </div>
+              <div className="text-[10px] sm:text-xs text-zinc-500 uppercase tracking-[0.25em]">
+                Draftın Kralı Burada
+              </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         <Stepper step={step} />
 
         {step === 'players' && (
@@ -820,11 +836,12 @@ function App() {
             onReset={resetAll}
           />
         )}
-      </main>
+        </main>
 
-      <footer className="border-t border-line py-6 text-center text-xs text-zinc-600">
-        Basketball Time Grubu İçin Geliştirilmiş Draft Uygulamasıdır.
-      </footer>
+        <footer className="border-t border-line py-6 text-center text-xs text-zinc-600 backdrop-blur-sm bg-black/40">
+          Basketball Time Grubu İçin Geliştirilmiş Draft Uygulamasıdır.
+        </footer>
+      </div>
     </div>
   )
 }
